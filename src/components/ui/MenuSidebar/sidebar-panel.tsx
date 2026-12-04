@@ -102,16 +102,19 @@ export function SidebarPanel({
             </DropdownMenuContent>
           </DropdownMenu>
         ) : (
-          <button type="button" className={sidebarPanelTitle()} onClick={onTitleClick}>
-            <span className="flex-1 min-w-0 whitespace-nowrap overflow-hidden text-ellipsis">
-              {context.label}
-            </span>
-            <ChevronDown
-              size={14}
-              strokeWidth={2}
-              className="flex-none w-[14px] h-[14px] text-fg-muted"
-            />
-          </button>
+          // Sem switcher nem onTitleClick o título não faz nada: não renderiza.
+          onTitleClick && (
+            <button type="button" className={sidebarPanelTitle()} onClick={onTitleClick}>
+              <span className="flex-1 min-w-0 whitespace-nowrap overflow-hidden text-ellipsis">
+                {context.label}
+              </span>
+              <ChevronDown
+                size={14}
+                strokeWidth={2}
+                className="flex-none w-[14px] h-[14px] text-fg-muted"
+              />
+            </button>
+          )
         )}
       </div>
 
