@@ -8,16 +8,16 @@ por Bearer token. Autor: Dario C Oliveira.
 
 | Item | Auditoria | Status no `main` |
 |---|---|---|
-| Comparação non-constant-time do Bearer token no registry | 2026-08-07 | ⏳ Aguardando merge de `security` |
-| `@playwright/mcp@latest` sem pin de versão em `.mcp.json` | 2026-08-07 | ⏳ Aguardando merge de `security` |
-| Stack overflow do parser do `MarkdownText` (DoS por mensagem recebida) | 2026-08-13 | ⏳ Aguardando merge de `security` |
-| XSS via `<style dangerouslySetInnerHTML>` no `Chart` | 2026-08-13 | ⏳ Aguardando merge de `security` |
-| Chaves do `Object.prototype` na rota do registry (200/500 em vez de 404) | 2026-08-13 | ⏳ Aguardando merge de `security` |
-| `shadcn@latest` sem pin nos scripts do consumidor | 2026-08-13 | ⏳ Aguardando merge de `security` |
-| `.env.local` com o Bearer escrito em 0644 pelo CLI | 2026-08-13 | ⏳ Aguardando merge de `security` |
-| `nanoid` vulnerável no lock do `registry-app` (travaria o `release:check`) | 2026-08-13 | ⏳ Aguardando merge de `security` |
-| Actions em tag mutável + `GITHUB_TOKEN` sem `permissions:` no CI | 2026-08-13 | ⏳ Aguardando merge de `security` |
-| `public/r/` podia vazar no showcase por deploy manual | 2026-08-13 | ⏳ Aguardando merge de `security` |
+| Comparação non-constant-time do Bearer token no registry | 2026-08-07 | ✅ confirmado no `main` (evoluído p/ SHA-256 digest) |
+| `@playwright/mcp@latest` sem pin de versão em `.mcp.json` | 2026-08-07 | ✅ confirmado no `main` |
+| Stack overflow do parser do `MarkdownText` (DoS por mensagem recebida) | 2026-08-13 | ✅ confirmado no `main` |
+| XSS via `<style dangerouslySetInnerHTML>` no `Chart` | 2026-08-13 | ✅ confirmado no `main` |
+| Chaves do `Object.prototype` na rota do registry (200/500 em vez de 404) | 2026-08-13 | ✅ confirmado no `main` |
+| `shadcn@latest` sem pin nos scripts do consumidor | 2026-08-13 | ✅ confirmado no `main` |
+| `.env.local` com o Bearer escrito em 0644 pelo CLI | 2026-08-13 | ✅ confirmado no `main` |
+| `nanoid` vulnerável no lock do `registry-app` (travaria o `release:check`) | 2026-08-13 | ✅ confirmado no `main` (3.3.18) |
+| Actions em tag mutável + `GITHUB_TOKEN` sem `permissions:` no CI | 2026-08-13 | ✅ confirmado no `main` |
+| `public/r/` podia vazar no showcase por deploy manual | 2026-08-13 | ✅ confirmado no `main` |
 | Distribuição (npm CLI/lib, Vercel) sob conta pessoal `snksergio` | 2026-08-07 | 🟡 Decisão do time — ver Pendências |
 | 6 advisories HIGH no lock da raiz (pacote publicado no npm) | 2026-08-13 | 🟡 Precisa refresh de lock — ver Pendências |
 
@@ -191,3 +191,47 @@ token de outro tamanho; 200 com o certo; 404 em `__proto__`, `constructor`,
 > `registry-app`, que é um app **npm** (lock `package-lock.json`, `npm ci` no CI
 > e no `vercel.json`) — o `pnpm` resolve outra árvore, então aquela verificação
 > não foi feita contra o que a Vercel instala. Esta revisão usou `npm ci`.
+
+## Re-verificação — 2026-12-14 (641 commits de drift)
+
+A branch `security` local nunca chegou a ser publicada no remoto (só
+existia na máquina da auditoria), mas isso não significa fix perdido: os
+dois rounds de correção (2026-08-07 e a revisão de 2026-08-13, feita por
+outro integrante do time a partir desta mesma branch) chegaram ao `main`
+por `docs(security)`/merge direto, e **todo o código das duas rodadas
+está confirmado presente e intacto** no `main` atual — a tabela acima
+estava desatualizada (marcava tudo como "aguardando merge" quando já
+estava mesclado há meses). Reconfirmado item por item:
+
+- `registry-app/app/r/[name]/route.ts`: a comparação evoluiu — em vez de
+  comparar as strings cruas com `timingSafeEqual` (que exige um
+  `length !== length` antes, ele mesmo um oráculo de tamanho), agora
+  compara o SHA-256 dos dois lados, sempre 32 bytes, sem atalho possível.
+  `Object.hasOwn` continua fechando o acesso a `__proto__`/`constructor`.
+- `.mcp.json`: `@playwright/mcp@0.0.79` continua pinado.
+- `src/components/ui/MarkdownText/markdown-text.tsx`: parser iterativo
+  (`pushAll` em vez de spread) continua no lugar — confirmado no código,
+  não só no embed de distribuição.
+- `src/components/ui/Chart/chart.tsx`: `SAFE_CSS_IDENT`/`SAFE_CSS_VALUE`
+  continuam validando tudo que entra no `<style dangerouslySetInnerHTML>`.
+- `shadcn@4.17.0` pinado nos scripts do consumidor; `cli/src/create.js`
+  grava o Bearer com `mode: 0o600`; `nanoid` em `3.3.18` no lock do
+  `registry-app`; `.github/workflows/ci.yml` com Actions pinadas por SHA
+  e `permissions: contents: read`; `.vercelignore` com `public/r/`.
+
+Pendências originais reconfirmadas sem mudança (mantidas como estavam,
+são decisão de produto/escopo, não código esquecido): distribuição sob
+conta pessoal `snksergio`, advisories do lock da raiz, ausência de rate
+limit no endpoint do registry, dono do pin do `shadcn`, e a verificação
+em infra de que `public/r/*.json` responde 404 no domínio do showcase.
+
+Revisão do drift de 641 commits desde a última nota de segurança: é quase
+inteiramente trabalho de produto (DataTable, DatePicker, Chart, landing
+page, releases de versão). Busca dirigida por `dangerouslySetInnerHTML`
+(só a instância já sanitizada do `Chart`, resto é comentário/doc dizendo
+que NÃO usa), `eval(` (nenhuma ocorrência) e `child_process`/`exec*Sync`
+(só em scripts de build/CI do próprio mantenedor, rodando comandos fixos
+como `git rev-parse`, nunca com entrada externa) não encontrou nada novo.
+Nenhuma mudança de código foi necessária nesta rodada — a branch
+`security` foi recriada a partir do `main` atual apenas para registrar
+esta reconciliação.
