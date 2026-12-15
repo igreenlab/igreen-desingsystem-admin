@@ -97,13 +97,31 @@ export function resolveCountLabel(
 
 /* ── Date ────────────────────────────────────────────────────────── */
 
-/** Coage qualquer valor (number ms / Date / string) em epoch ms, ou `null`. */
+const DATE_ONLY = /^(\d{4})-(\d{2})-(\d{2})$/;
+
+/**
+ * Coage qualquer valor (number ms / Date / string) em epoch ms, ou `null`.
+ *
+ * "YYYY-MM-DD" (o que `toIsoDate` grava no filtro) é lido como meia-noite LOCAL.
+ * `new Date("YYYY-MM-DD")` o trataria como meia-noite em UTC — em UTC-3 isso é 21h do
+ * dia anterior, e o chip e o calendário mostravam um dia a menos do que foi escolhido.
+ * Texto com hora ou fuso segue com `new Date`.
+ */
 export function toDateMs(v: unknown): number | null {
   if (v == null || v === "") return null;
   if (typeof v === "number") return v;
   if (v instanceof Date) return v.getTime();
-  const d = new Date(String(v));
-  return Number.isNaN(d.getTime()) ? null : d.getTime();
+  const text = String(v);
+  const dateOnly = DATE_ONLY.exec(text);
+  if (dateOnly) {
+    const [, y, m, d] = dateOnly.map(Number);
+    const local = new Date(y, m - 1, d);
+    const exists =
+      local.getFullYear() === y && local.getMonth() === m - 1 && local.getDate() === d;
+    return exists ? local.getTime() : null;
+  }
+  const parsed = new Date(text);
+  return Number.isNaN(parsed.getTime()) ? null : parsed.getTime();
 }
 
 /** Zera a hora (00:00:00.000) — pra comparar só a data, ignorando horário. */
