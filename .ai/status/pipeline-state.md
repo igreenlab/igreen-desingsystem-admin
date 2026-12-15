@@ -5816,3 +5816,11 @@ preservar a declaração não preserva o pixel.
 - Assumption: nenhum consumidor dependia de "YYYY-MM-DD" ser lido como UTC. A suíte inteira passa em America/Sao_Paulo e em UTC.
 - Lições novas: nenhuma.
 - Pendente pro `/ds-release`: changelog (`updates-data.ts`) e bump. Não toca registry, tokens nem CLI.
+
+### [2026-12-15] | DS DEV | FormFieldSelect: value vazio sem opção vazia mostra o placeholder | CONCLUÍDO
+- Input: defeito achado no backoffice do iGreenPay ao subir de 0.37.3 para 0.72.0. O campo Cargo de "Novo operador" passou a abrir em branco, sem "Selecione um cargo". O #249 (`eff98fe9`) troca TODO `value=""` pela sentinela `__ds_select_vazio__`; o Radix só mostra o placeholder com `""`, então quem usa `""` como "nada escolhido" (o idioma do react-hook-form) perdeu o placeholder. São 10 selects com placeholder naquela base.
+- Output: a sentinela só entra quando existe opção com `value: ""` (`temOpcaoVazia` em `form-field-select.tsx`). Sem ela, `""` chega ao Radix como `""`. Teste novo `placeholder-vazio.test.tsx` (4 casos); sem a correção, 3 falham.
+- Decisões: (1) manter a sentinela para a opção "nenhum" com `value: ""`, que é o caso do #249 e segue coberto por `valor-orfao.test.tsx` e pelo 4º caso do teste novo. (2) o teste dentro de `<form>` cobre o eco: com a sentinela, limpar o valor para `""` disparava `onValueChange("")`; passando `""` direto ao Radix, o eco não acontece.
+- Assumption: nenhum consumidor dependia do campo em branco com `value=""` sem opção vazia — era o comportamento anterior ao #249 que voltou.
+- Lições novas: nenhuma.
+- Pendente pro `/ds-release`: changelog (`updates-data.ts`) e bump. Não toca registry, tokens nem CLI.
