@@ -91,6 +91,12 @@ export function FormFieldSelect({
    * A sentinela abaixo mantém a API pública intacta (`value: ""` continua
    * sendo o jeito de dizer "nenhum") e o vazio nunca chega ao Radix.
    *
+   * ⚠️ Só quando EXISTE opção com `value: ""`. Sem ela, `""` é "nada escolhido"
+   * — o idioma do react-hook-form — e precisa chegar ao Radix como `""`, senão
+   * o placeholder some e o campo abre em branco. Foi o que aconteceu no
+   * backoffice do iGreenPay ao subir de 0.37.3 para 0.72.0 (campo Cargo, testes
+   * em `placeholder-vazio.test.tsx`).
+   *
    * ── 2. O valor controlado é ECOADO de volta, e o eco pode vir vazio ───────
    *
    * O `SelectBubbleInput` guarda um `<select>` nativo escondido para integração
@@ -122,8 +128,10 @@ export function FormFieldSelect({
     value !== "" &&
     !options.some((opt) => opt.value === value);
 
+  const temOpcaoVazia = options.some((opt) => opt.value === "");
+
   const paraRadix = (v: string | undefined) =>
-    v === "" ? SENTINELA_VAZIO : v;
+    v === "" && temOpcaoVazia ? SENTINELA_VAZIO : v;
 
   const aoMudarValor = (proximo: string) => {
     if (proximo === "" && valorEhOrfao && !abertoRef.current) return;
