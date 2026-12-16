@@ -22,7 +22,7 @@ export type FooterTableProps = {
 
   /** Label do select (default "Linhas") */
   pageSizeLabel?: string;
-  /** Sufixo do range (ex "rows", "registros"). Default "rows" */
+  /** Sufixo do range (ex "registros", "contas"). Default "registros" */
   rowLabel?: string;
   /** Locale pra formatar números (default "pt-BR") */
   locale?: string;

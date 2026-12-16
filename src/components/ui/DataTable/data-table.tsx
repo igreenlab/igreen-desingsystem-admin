@@ -2503,6 +2503,7 @@ function DataTableInternal<T>(
                   onPageChange={pagination.setPage}
                   onPageSizeChange={pagination.setPageSize}
                   pageSizeOptions={paginationConfig.pageSizeOptions}
+                  rowLabel={paginationConfig.rowLabel}
                   selectionCount={selection.selectedCount}
                   /* O rodapé não é bloco atômico: setas e números dizem pra ONDE
                      você vai (verdade), o range diz o que ESTÁ na tela. Durante

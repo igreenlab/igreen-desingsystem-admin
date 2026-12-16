@@ -1085,6 +1085,9 @@ tableRef.current?.collapseAllTree();      // tree-data: recolhe todos os nós (n
 - `enabled` (true)
 - `initialPageSize` (25)
 - `pageSizeOptions` ([10, 25, 50, 100])
+- `rowLabel` ("registros") — o substantivo do intervalo do rodapé: "1–25 de 87 **registros**".
+  Passe o da tela (`"contas"`, `"transações"`) se quiser. Antes desta prop o `DataTable` não
+  repassava nada ao `FooterTable`, e todo rodapé saía "de 87 rows", em inglês.
 
 > O modo client/server é derivado de `rows` vs `fetchData` — **e desde a v0.71.0 também pode
 > ser declarado** por **processingMode**`="server"`, pra quem passa `rows` já processadas

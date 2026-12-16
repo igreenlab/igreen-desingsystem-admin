@@ -5824,3 +5824,11 @@ preservar a declaração não preserva o pixel.
 - Assumption: nenhum consumidor dependia do campo em branco com `value=""` sem opção vazia — era o comportamento anterior ao #249 que voltou.
 - Lições novas: nenhuma.
 - Pendente pro `/ds-release`: changelog (`updates-data.ts`) e bump. Não toca registry, tokens nem CLI.
+
+### [2026-12-16] | DS DEV | DataTable/FooterTable: o rodapé diz "registros" e aceita o substantivo da tela | CONCLUÍDO
+- Input: o backoffice do iGreenPay mostra "1–25 de 87 rows" em todas as tabelas. O `FooterTable` tem `rowLabel` com default `"rows"`, e o `DataTable` monta o rodapé sem repassar a prop, então o consumidor não tinha como trocar o texto. O resto do rodapé já é pt-BR ("Linhas", "de", locale `pt-BR`).
+- Output: default do `rowLabel` vira `"registros"` no `FooterTable`; `DataTablePaginationConfig.rowLabel` nova, repassada ao `FooterTable`. USAGE do `DataTable` e do `FooterTable` atualizados. Teste novo `footer-row-label.test.tsx` (3 casos); sem a mudança os 3 falham com "rows".
+- Decisões: (1) trocar o default em vez de só expor a prop, porque "rows" era o único texto em inglês de um rodapé pt-BR, e o próprio USAGE já recomendava `rowLabel="registros"`. (2) a prop entra em `paginationConfig`, ao lado de `pageSizeOptions`, em vez de virar prop raiz do `DataTable`.
+- Assumption: nenhum consumidor faz asserção ou parse do texto "rows" do rodapé. Quem quiser o texto antigo passa `paginationConfig={{ rowLabel: "rows" }}`.
+- Lições novas: nenhuma.
+- Pendente pro `/ds-release`: changelog (`updates-data.ts`) e bump. Muda o pixel do rodapé em todo consumidor (o texto do intervalo). Não toca registry, tokens nem CLI.
