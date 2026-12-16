@@ -29,7 +29,7 @@ const PROPS = [
   { name: "pageSizeOptions", type: "number[]", defaultVal: "[10, 25, 50, 100]" },
   { name: "selectionCount", type: "number", defaultVal: "0" },
   { name: "pageSizeLabel", type: "string", defaultVal: '"Linhas"' },
-  { name: "rowLabel", type: "string", defaultVal: '"rows"' },
+  { name: "rowLabel", type: "string", defaultVal: '"registros"' },
   { name: "locale", type: "string", defaultVal: '"pt-BR"' },
   { name: "hidePageSize", type: "boolean", defaultVal: "false" },
   { name: "hideRange", type: "boolean", defaultVal: "false" },
@@ -78,7 +78,7 @@ export function FooterTableDoc() {
       <DocHeader
         category="Tables"
         title="Footer Table"
-        description="Footer one-shot pra tabelas — combina page-size select + range '1–10 de 87 rows' + Pagination (« ‹ pages › »). Replica o `.tbl-footer` do design-and-table-v2."
+        description="Footer one-shot pra tabelas — combina page-size select + range '1–10 de 87 registros' + Pagination (« ‹ pages › »). Replica o `.tbl-footer` do design-and-table-v2."
       />
       <DocSeparator />
       <SectionH2 id="examples" title="Examples" />

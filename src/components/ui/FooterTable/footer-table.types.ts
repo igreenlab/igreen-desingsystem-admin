@@ -22,14 +22,14 @@ export type FooterTableProps = {
 
   /** Label do select (default "Linhas") */
   pageSizeLabel?: string;
-  /** Sufixo do range (ex "rows", "registros"). Default "rows" */
+  /** Sufixo do range (ex "registros", "contas"). Default "registros" */
   rowLabel?: string;
   /** Locale pra formatar números (default "pt-BR") */
   locale?: string;
 
   /** Esconde o select de linhas/page (mantém só range + nav) */
   hidePageSize?: boolean;
-  /** Esconde o "1–10 de 87 rows" */
+  /** Esconde o "1–10 de 87 registros" */
   hideRange?: boolean;
   /** Esconde os botões « » (mantém só ‹ ›) */
   hideFirstLast?: boolean;

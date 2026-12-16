@@ -22,10 +22,10 @@ import { FooterTable } from "@/components/ui/FooterTable";
 | `pageSizeOptions` | number[] | [10, 25, 50, 100] | Opções do select |
 | `selectionCount` | number | 0 | Quantos selecionados (acrescenta "· N selecionado(s)" ao lado do range) |
 | `pageSizeLabel` | string | "Linhas" | Label do select de page-size |
-| `rowLabel` | string | "rows" | Sufixo do range (ex "registros") |
+| `rowLabel` | string | "registros" | Sufixo do range (ex "contas") |
 | `locale` | string | "pt-BR" | Locale pra formatar números do range |
 | `hidePageSize` | boolean | false | Esconde select de page-size |
-| `hideRange` | boolean | false | Esconde "1–10 de 87 rows" |
+| `hideRange` | boolean | false | Esconde "1–10 de 87 registros" |
 | `hideFirstLast` | boolean | false | Esconde botões « » |
 
 ## Exemplo mínimo
@@ -56,8 +56,9 @@ import { FooterTableSkeleton } from "@/components/ui/FooterTable";
 | `className` | string | — | className extra no `<footer>` |
 
 ## Cuidados / Gotchas
-- Calcula range "1–10 de 87 rows" automaticamente (sufixo customizável via `rowLabel`)
+- Calcula range "1–10 de 87 registros" automaticamente (sufixo customizável via `rowLabel`)
 - Empilha vertical em mobile (`flex-col <sm`) — layout fixo, sem custom
 - `selectionCount > 0` acrescenta "· N selecionado(s)" ao lado do range — NÃO substitui o range; pra esconder o range use `hideRange`
-- Default `rowLabel = "rows"` produz texto misto ("1–10 de 87 rows") — passe `rowLabel="registros"` pra texto 100% pt-BR
+- Default `rowLabel = "registros"`. Até a versão desta mudança o default era `"rows"`, e o rodapé saía misto ("1–10 de 87 rows") — dentro do `DataTable` sem saída, porque ele não repassava a prop. Lá, use `paginationConfig.rowLabel`
+- O range é `whitespace-nowrap` e não trunca: um `rowLabel` de ~19 caracteres ou mais estoura o rodapé na largura mínima em que ele aparece (640px). Use um substantivo ("transferências", "contas a receber" cabem), não uma frase
 - Pra usar fora de tabela, pode ser standalone — props são puramente paginação

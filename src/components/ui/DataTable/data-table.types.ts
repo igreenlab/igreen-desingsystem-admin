@@ -579,6 +579,12 @@ export type DataTablePaginationConfig = {
   enabled?: boolean;
   initialPageSize?: number;
   pageSizeOptions?: number[];
+  /**
+   * Substantivo do intervalo do rodapé — "1–25 de 87 **registros**".
+   * Default "registros". Passe o da sua tela ("contas", "transações")
+   * quando quiser o rodapé falando a língua dela.
+   */
+  rowLabel?: string;
 };
 
 export type DataTableSelectionConfig = {

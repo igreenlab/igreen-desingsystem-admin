@@ -27,7 +27,7 @@ const DEFAULT_PAGE_SIZES = [10, 25, 50, 100];
  *
  * Compõe:
  *   - Select de "Linhas" por página (Select do shadcn)
- *   - Range "1–10 de 87 rows"
+ *   - Range "1–10 de 87 registros"
  *   - Contagem de seleção opcional ("· 1 selecionado")
  *   - Pagination (« ‹ pages › ») com ellipsis automática
  *
@@ -44,7 +44,7 @@ export function FooterTable({
   pageSizeOptions = DEFAULT_PAGE_SIZES,
   selectionCount = 0,
   pageSizeLabel = "Linhas",
-  rowLabel = "rows",
+  rowLabel = "registros",
   locale = "pt-BR",
   hidePageSize,
   hideRange,
