@@ -42,13 +42,20 @@ describe("FooterTableDoc — defaults da PropsTable", () => {
   const fromComponent = componentDefaults(componentSrc);
   const fromDoc = docDefaults(docSrc);
 
-  it("o parser acha os defaults das duas fontes", () => {
-    // Sem isto, um parser quebrado devolve mapas vazios e o teste abaixo passa
-    // sem comparar nada.
-    expect(fromComponent.get("pageSizeLabel")).toBe('"Linhas"');
+  it("o parser acha TODOS os defaults do componente", () => {
+    // O teste abaixo só compara o que o parser achou. Se a linha de um default
+    // deixar de casar (quebrada em duas linhas, por exemplo), a prop sairia da
+    // comparação em silêncio e o teste seguiria verde. Por isso a lista é exata:
+    // default que some, ou default novo no componente, reprova aqui.
+    expect([...fromComponent.keys()].sort()).toEqual([
+      "locale",
+      "pageSizeLabel",
+      "pageSizeOptions",
+      "rowLabel",
+      "selectionCount",
+    ]);
     expect(fromComponent.get("pageSizeOptions")).toBe("[10, 25, 50, 100]");
-    expect(fromDoc.get("locale")).toBe('"pt-BR"');
-    expect(fromComponent.size).toBeGreaterThanOrEqual(5);
+    expect(fromDoc.size).toBeGreaterThanOrEqual(fromComponent.size);
   });
 
   it("cada default do componente aparece igual na doc", () => {
