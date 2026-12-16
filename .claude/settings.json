@@ -43,19 +43,19 @@
         "hooks": [
           {
             "type": "command",
-            "command": ".claude/hooks/ds-lint-styles.sh"
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/ds-lint-styles.sh\""
           },
           {
             "type": "command",
-            "command": ".claude/hooks/ds-inventory-check.sh"
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/ds-inventory-check.sh\""
           },
           {
             "type": "command",
-            "command": ".claude/hooks/ds-tokens-check.sh"
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/ds-tokens-check.sh\""
           },
           {
             "type": "command",
-            "command": ".claude/hooks/ds-blocks-check.sh"
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/ds-blocks-check.sh\""
           }
         ]
       }
@@ -66,7 +66,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": ".claude/hooks/block-rm-rf.sh"
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/block-rm-rf.sh\""
           }
         ]
       },
@@ -75,7 +75,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": ".claude/hooks/block-sensitive-edit.sh"
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/block-sensitive-edit.sh\""
           }
         ]
       }

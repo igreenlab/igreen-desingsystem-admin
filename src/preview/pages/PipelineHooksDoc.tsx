@@ -263,7 +263,15 @@ export function PipelineHooksDoc() {
       <div className="flex flex-col gap-gp-2xl mb-14">
         <p className="text-body-md text-fg-muted">
           Hooks are registered in <code className="font-mono text-code-sm bg-bg-subtle px-pad-sm rounded-radius-sm">.claude/settings.json</code>.
-          Each hook gets a matcher (which tool name) and a command (the script path).
+          Each hook gets a matcher (which tool name) and a command.
+        </p>
+        <p className="text-body-md text-fg-muted">
+          O command sempre chama o interpretador (<code className="font-mono text-code-sm">bash</code> ou{" "}
+          <code className="font-mono text-code-sm">node</code>) com o path ancorado em{" "}
+          <code className="font-mono text-code-sm">$CLAUDE_PROJECT_DIR</code>. Chamar o script direto depende do bit de
+          execução, que o Windows não grava: com o arquivo em <code className="font-mono text-code-sm">100644</code>, o
+          macOS e o Linux recusam com exit 126 e nenhum hook roda. Path relativo depende do cwd e dá exit 127 de uma
+          subpasta. Gate: <code className="font-mono text-code-sm">scripts/lib/hook-commands.test.mjs</code>.
         </p>
         <div className="rounded-radius-base border border-border-subtle bg-bg-subtle p-pad-3xl font-mono text-code-sm text-fg-muted overflow-x-auto">
           <pre className="whitespace-pre leading-relaxed">{`{
@@ -272,9 +280,10 @@ export function PipelineHooksDoc() {
       {
         "matcher": "Edit|Write",
         "hooks": [
-          { "type": "command", "command": ".claude/hooks/ds-lint-styles.sh" },
-          { "type": "command", "command": ".claude/hooks/ds-inventory-check.sh" },
-          { "type": "command", "command": ".claude/hooks/ds-tokens-check.sh" }
+          { "type": "command", "command": "bash \\"$CLAUDE_PROJECT_DIR/.claude/hooks/ds-lint-styles.sh\\"" },
+          { "type": "command", "command": "bash \\"$CLAUDE_PROJECT_DIR/.claude/hooks/ds-inventory-check.sh\\"" },
+          { "type": "command", "command": "bash \\"$CLAUDE_PROJECT_DIR/.claude/hooks/ds-tokens-check.sh\\"" },
+          { "type": "command", "command": "bash \\"$CLAUDE_PROJECT_DIR/.claude/hooks/ds-blocks-check.sh\\"" }
         ]
       }
     ],
@@ -282,13 +291,13 @@ export function PipelineHooksDoc() {
       {
         "matcher": "Bash",
         "hooks": [
-          { "type": "command", "command": ".claude/hooks/block-rm-rf.sh" }
+          { "type": "command", "command": "bash \\"$CLAUDE_PROJECT_DIR/.claude/hooks/block-rm-rf.sh\\"" }
         ]
       },
       {
         "matcher": "Edit|Write",
         "hooks": [
-          { "type": "command", "command": ".claude/hooks/block-sensitive-edit.sh" }
+          { "type": "command", "command": "bash \\"$CLAUDE_PROJECT_DIR/.claude/hooks/block-sensitive-edit.sh\\"" }
         ]
       }
     ]
@@ -344,8 +353,9 @@ esac
 exit 0`}</pre>
         </div>
         <p className="text-body-md text-fg-muted">
-          Tornar executável: <code className="font-mono text-code-sm">chmod +x .claude/hooks/seu-hook.sh</code>.
-          Registrar em <code className="font-mono text-code-sm">settings.json</code> e reiniciar a sessão Claude.
+          Registrar em <code className="font-mono text-code-sm">settings.json</code> como{" "}
+          <code className="font-mono text-code-sm">bash "$CLAUDE_PROJECT_DIR/.claude/hooks/seu-hook.sh"</code> e reiniciar
+          a sessão Claude. O <code className="font-mono text-code-sm">chmod +x</code> não é necessário.
         </p>
       </div>
     </DocLayout>

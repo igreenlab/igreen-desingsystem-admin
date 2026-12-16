@@ -5824,3 +5824,11 @@ preservar a declaração não preserva o pixel.
 - Assumption: nenhum consumidor dependia do campo em branco com `value=""` sem opção vazia — era o comportamento anterior ao #249 que voltou.
 - Lições novas: nenhuma.
 - Pendente pro `/ds-release`: changelog (`updates-data.ts`) e bump. Não toca registry, tokens nem CLI.
+
+### [2026-12-16] | DS DEV | Hooks: os 6 rodam sem depender do bit de execução nem do cwd | CONCLUÍDO
+- Input: no Mac, todo hook do `.claude/settings.json` falhava e o Claude Code avisava "A hook gave no usable answer". Os 6 `.sh` estão versionados como `100644` (o repo também é mantido em Windows, onde o bit não existe) e o `command` os chamava direto: exit 126 na raiz do repo, 127 de uma subpasta. Nenhum rodava, nem `block-rm-rf` nem `block-sensitive-edit`.
+- Output: cada `command` virou `bash "$CLAUDE_PROJECT_DIR/.claude/hooks/<nome>.sh"`. Os 6 `.sh` passaram a `100755`. Gate novo `scripts/lib/hook-commands.{mjs,test.mjs}`: reprova command sem `bash`/`node` + `$CLAUDE_PROJECT_DIR`. A `PipelineHooksDoc` deixa de mandar `chmod +x` e mostra a forma nova (e o `ds-blocks-check`, que faltava no exemplo).
+- Decisões: (1) a correção é o interpretador explícito, e o `100755` é só reforço: com os arquivos em `644` no disco, os 6 rodam (medido); um clone Windows que regrave o modo não quebra nada. (2) path ancorado em `$CLAUDE_PROJECT_DIR`, não relativo, porque o cwd do harness não é garantido. (3) o `settings.json` do payload do consumidor (`node .claude/hooks/protect-ds.mjs`) ficou fora: não depende do bit, mas depende do cwd. É outra superfície, com bump de CLI.
+- Assumption: o Claude Code exporta `CLAUDE_PROJECT_DIR` para os hooks no Mac e no Git Bash/Windows (documentado pelo Claude Code; não testado em Windows nesta rodada).
+- Lições novas: nenhuma pelas 4 perguntas — dá gate, e o gate é o `hook-commands`.
+- Pendente pro `/ds-release`: nada. Não toca registry, tokens nem CLI.
