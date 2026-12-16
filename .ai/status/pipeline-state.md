@@ -5831,4 +5831,5 @@ preservar a declaração não preserva o pixel.
 - Decisões: (1) trocar o default em vez de só expor a prop, porque "rows" era o único texto em inglês de um rodapé pt-BR, e o próprio USAGE já recomendava `rowLabel="registros"`. (2) a prop entra em `paginationConfig`, ao lado de `pageSizeOptions`, em vez de virar prop raiz do `DataTable`.
 - Assumption: nenhum consumidor faz asserção ou parse do texto "rows" do rodapé. Quem quiser o texto antigo passa `paginationConfig={{ rowLabel: "rows" }}`.
 - Lições novas: nenhuma.
-- Pendente pro `/ds-release`: changelog (`updates-data.ts`) e bump. Muda o pixel do rodapé em todo consumidor (o texto do intervalo). Não toca registry, tokens nem CLI.
+- Pendente pro `/ds-release`: changelog (`updates-data.ts`), rebuild do registry (`registry-app/app/registry-data.ts` embute a fonte e o USAGE do `FooterTable` com `"rows"`; o `registry-check` do `release:check` pega) e bump. Muda o pixel do rodapé em todo consumidor (o texto do intervalo). Não toca tokens nem CLI.
+- Review do PR #384 (Sergio): a `PropsTable` do `FooterTableDoc` ainda declarava default `"rows"`, e o `api-doc-check` não compara `defaultVal`. Corrigido, junto com a descrição da página e o comentário do `hideRange`. Teste novo `footer-table-doc-defaults.test.ts` compara os defaults da `PropsTable` com os do componente.

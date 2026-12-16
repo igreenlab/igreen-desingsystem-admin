@@ -60,4 +60,5 @@ import { FooterTableSkeleton } from "@/components/ui/FooterTable";
 - Empilha vertical em mobile (`flex-col <sm`) — layout fixo, sem custom
 - `selectionCount > 0` acrescenta "· N selecionado(s)" ao lado do range — NÃO substitui o range; pra esconder o range use `hideRange`
 - Default `rowLabel = "registros"`. Até a versão desta mudança o default era `"rows"`, e o rodapé saía misto ("1–10 de 87 rows") — dentro do `DataTable` sem saída, porque ele não repassava a prop. Lá, use `paginationConfig.rowLabel`
+- O range é `whitespace-nowrap` e não trunca: um `rowLabel` de ~19 caracteres ou mais estoura o rodapé na largura mínima em que ele aparece (640px). Use um substantivo ("transferências", "contas a receber" cabem), não uma frase
 - Pra usar fora de tabela, pode ser standalone — props são puramente paginação
