@@ -41,6 +41,7 @@ export function AppShell(props: AppShellProps) {
   activeItemHref,
   onItemClick,
   renderLink,
+  brand,
   brandHref,
   onBrandClick,
   // Header
@@ -271,6 +272,7 @@ export function AppShell(props: AppShellProps) {
         defaultActiveItemHref={defaultActiveItemHref}
         onItemClick={onItemClick}
         renderLink={renderLink}
+        brand={brand}
         brandHref={brandHref}
         onBrandClick={onBrandClick}
         user={userNode}
