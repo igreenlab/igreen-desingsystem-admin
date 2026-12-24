@@ -89,6 +89,7 @@ sem erro nenhum.
 | `activeItemHref` | string | — | Item do panel ativo (controlled) |
 | `onItemClick` | (item, event?) => void | — | Clique em item do panel. **2º arg é o `MouseEvent`** |
 | `renderLink` | (props) => ReactNode | — | ⭐ **Integração com router** — troca o `<a>` interno pelo `<Link>`. Ver `MenuSidebar/USAGE.md` §Integração com router |
+| `brand` | ReactNode | **marca iGreen** | Marca no topo do rail (**só** com `sidebar="menu"`). **Omita** pra ficar com a marca — só passe se o sistema tem marca própria. Na `single`, o equivalente é `sidebarLogo` |
 | `brandHref` | string | `"/"` | Destino do brand no rail; `""` torna não-navegável |
 | `onBrandClick` | (e) => void | — | Clique no brand |
 | `breadcrumb` | HeaderBreadcrumbItem[] | — | Caminho atual exibido no Header |

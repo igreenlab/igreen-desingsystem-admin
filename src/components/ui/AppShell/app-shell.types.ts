@@ -238,6 +238,13 @@ type AppShellMenuSidebarProps = {
   sidebar?: "menu";
   /** Contextos do MenuSidebar (rail + panel data-driven). Obrigatório nesta variante. */
   contexts: SidebarContext[];
+  /**
+   * Marca no topo do rail. **Omita pra ficar com a marca iGreen** (default do
+   * `MenuSidebar`). Só passe se o sistema tem marca própria — o `MenuSidebar` sempre
+   * aceitou, mas o shell não repassava, e quem montava pelo `AppShell` ficava preso à
+   * marca da iGreen. A variante `single` usa `sidebarLogo`.
+   */
+  brand?: ReactNode;
 };
 
 type AppShellSingleSidebarProps = {
