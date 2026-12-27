@@ -9,6 +9,10 @@
  *
  * NOTA: Shadows usam OKLCH com slash alpha — formato moderno, suporte amplo.
  *
+ * ⚠️ `none` é a sombra VAZIA (`0 0 #0000`), nunca a palavra `none`. O Tailwind soma a
+ * sombra e o ring de foco no mesmo `box-shadow`, e `none` dentro de uma lista invalida a
+ * lista inteira — o foco de teclado sumia. Gate: `scripts/lib/shadow-tokens-compose.test.mjs`.
+ *
  * HIERARQUIA DE ELEVAÇÃO (V3):
  *   none    → sem elevação
  *   sm      → controles, botões em repouso
@@ -29,7 +33,7 @@ import { brand, brandContrast, danger, success, warning, caution, info } from ".
 export const shadow = {
   // ── Light mode ───────────────────────────────────────────────────────────────
   light: {
-    none:  "none",
+    none:  "0 0 #0000",
     sm:    "0 1px 2px oklch(0 0 0 / 0.04)",
     md:    "rgba(145, 158, 171, 0.18) 0 0 2px 0, rgba(145, 158, 171, 0.12) 0 12px 24px -4px",
     lg:    "0 8px 24px oklch(0 0 0 / 0.08)",
@@ -48,7 +52,7 @@ export const shadow = {
 
   // ── Dark mode ────────────────────────────────────────────────────────────────
   dark: {
-    none:  "none",
+    none:  "0 0 #0000",
     // Drop shadows reais no dark (antes: sm=none, md=hairline cinza claro → parecia
     // "mais claro" no hover). Agora sm = sombra sutil, md = elevação mais profunda
     // (sempre mais escura que sm). L-011: dark ≥ 2× a opacidade do light.
