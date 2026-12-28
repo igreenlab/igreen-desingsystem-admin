@@ -5833,3 +5833,14 @@ preservar a declaração não preserva o pixel.
 - Lições novas: nenhuma.
 - Pendente pro `/ds-release`: changelog (`updates-data.ts`), rebuild do registry (`registry-app/app/registry-data.ts` embute a fonte e o USAGE do `FooterTable` com `"rows"`; o `registry-check` do `release:check` pega) e bump. Muda o pixel do rodapé em todo consumidor (o texto do intervalo). Não toca tokens nem CLI.
 - Review do PR #384 (Sergio): a `PropsTable` do `FooterTableDoc` ainda declarava default `"rows"`, e o `api-doc-check` não compara `defaultVal`. Corrigido, junto com a descrição da página e o comentário do `hideRange`. Teste novo `footer-table-doc-defaults.test.ts` compara os defaults da `PropsTable` com os do componente.
+
+### [2026-12-27] | DS DEV | Token `shadow.none`: a sombra vazia deixa de apagar o ring de foco | CONCLUÍDO
+- Input: no igreen-pulse, navegando só com teclado no tema escuro, o Button `secondary/outline` não mostrava foco nenhum.
+- Output: `shadow.none` passa de `none` para `0 0 #0000` nos dois temas (`elevation.ts`), com `tailwind-theme.css` regenerado e `cli:rebake`. Teste novo `scripts/lib/shadow-tokens-compose.test.mjs` (2 casos); sem a correção, 1 falha.
+- Causa: o Tailwind v4 soma sombra e ring no mesmo `box-shadow`, e a palavra `none` dentro de uma lista invalida a declaração inteira. O `shadow-none` do Tailwind usa `0 0 #0000` por isso.
+- Alcance medido no browser com foco de teclado: Button secondary/outline no dark; Button outline das outras 4 cores com o ponteiro em cima, nos dois temas; item ativo da sidebar no dark e subitem ativo nos dois; busca do Gantt no dark. Depois: ring presente em todos, e nenhuma sombra visível em repouso onde não havia.
+- Decisões: corrigir no token e não no Button, porque a mesma classe está em 10 arquivos de `ui/` e `shadcn/` e o próximo uso repetiria o defeito.
+- Assumption: nenhum consumidor compara o valor do token com a string "none".
+- Não resolvido, de propósito: `ring.secondary` (cinza a 22%) dá cerca de 1,2:1 sobre a superfície escura e 1,4:1 sobre a clara (calculado); a WCAG 1.4.11 pede 3:1. Mudar cor de ring é decisão de design.
+- Lições novas: nenhuma.
+- Pendente pro `/ds-release`: changelog, rebuild do registry (`tailwind-theme.css` está embutido) e bump do pacote e do `cli/package.json` (tema re-bakeado).

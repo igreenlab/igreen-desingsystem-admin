@@ -153,7 +153,7 @@ Lista **completa** — 12 shadows, conferida contra o CSS gerado:
 
 | Token | Classe Tailwind | Uso |
 |-------|-----------------|-----|
-| `shadow.none` | `shadow-sh-none` | plano |
+| `shadow.none` | `shadow-sh-none` | plano — vale `0 0 #0000`, não a palavra `none`, que apagaria o ring de foco |
 | `shadow.sm` | `shadow-sh-sm` | card repouso, inputs |
 | `shadow.md` | `shadow-sh-md` | card hover |
 | `shadow.lg` | `shadow-sh-lg` | dropdown, popover |
